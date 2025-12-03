@@ -56,7 +56,7 @@
                                             id="password" placeholder="Masukkan Password">
                                     </div>
                                 </div>
-                                <button type="submit" class="btn btn-primary btn-user btn-block">Daftar</button>
+                                <button type="submit" class="btn btn-primary btn-user btn-block">Daftarkan</button>
                               
                                   
             

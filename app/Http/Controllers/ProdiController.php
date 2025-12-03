@@ -14,18 +14,17 @@ class ProdiController extends Controller
     public function index()
     {
         $prodi = Prodi::all();
-        return view('prodi.index', compact('prodi'));
+        return view('prodi.index',compact('prodi'));
     }
 
     /**
      * Show the form for creating a new resource.
      */
     public function create()
-
     {
         $fakultas = Fakultas::all();
         $prodi = Prodi::all();
-        return view('prodi.create', compact('prodi', 'fakultas'));
+        return view('prodi.create',compact('prodi','fakultas'));
     }
 
     /**
@@ -37,13 +36,12 @@ class ProdiController extends Controller
             'nama_prodi' => 'required|max:50',
             'kode_prodi' => 'required',
             'fakultas_id' => 'required'
-
         ]);
         $prodi = Prodi::create([
             'nama_prodi' => $request->nama_prodi,
             'kode_prodi' => $request->kode_prodi,
-            'fakultas_id' => $request->fakultas_id
-
+            'fakultas_id' =>$request->fakultas_id
+            
         ]);
 
         return redirect()->route('prodi.index');
@@ -62,9 +60,9 @@ class ProdiController extends Controller
      */
     public function edit(string $id)
     {
-        $prodi = Prodi::find($id);
+        $prodi = Prodi::findOrFail($id);
         $fakultas = Fakultas::all();
-        return view('prodi.edit', compact('prodi', 'fakultas'));
+        return view('prodi.edit', compact('prodi','fakultas'));
     }
 
     /**
@@ -74,15 +72,13 @@ class ProdiController extends Controller
     {
         $validate = $request->validate([
             'nama_prodi' => 'required|max:50',
-            'kode_prodi' => 'required'
+            'kode_prodi' => 'required',
         ]);
 
         $prodi = Prodi::findOrFail($id);
         $prodi->update([
-            'nama_prodi' => $request->nama_prodi,
-            'kode_prodi' => $request->kode_prodi,
-            'fakultas_id' => $request->fakultas_id
-
+            'nama_prodi'=> $request->nama_prodi,
+            'kode_prodi'=> $request->kode_prodi,
         ]);
 
         return redirect()->route('prodi.index');
@@ -93,8 +89,9 @@ class ProdiController extends Controller
      */
     public function destroy(string $id)
     {
-        $prodi = prodi::findOrFail($id);
+        $prodi = Prodi::findOrFail($id);
+
         $prodi->delete();
-        return Redirect()->route('prodi.index');
+        return redirect()->route('prodi.index');
     }
 }
